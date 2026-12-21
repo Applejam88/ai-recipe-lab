@@ -2,11 +2,11 @@
 
 ## 在原專案啟動
 
-雙擊上層的 start_recipe_lab.cmd。瀏覽器通常開啟 http://127.0.0.1:5088/ 。若連接埠被占用，請以命令列實際網址為準。請勿重複開啟多個服務，變更網址或連接埠會切換到另一份瀏覽器儲存空間。關閉命令列即停止服務。舊版 Gradio 實驗室仍由 start_creative_assistant.cmd 啟動。
+雙擊上層的 start\_recipe\_lab.cmd。瀏覽器通常開啟 http://127.0.0.1:5088/ 。若連接埠被占用，請以命令列實際網址為準。請勿重複開啟多個服務，變更網址或連接埠會切換到另一份瀏覽器儲存空間。關閉命令列即停止服務。舊版 Gradio 實驗室仍由 start\_creative\_assistant.cmd 啟動。
 
-獨立執行時在本資料夾建立 Python 3.12 虛擬環境，執行 python -m pip install -r requirements.txt ，再執行 python app.py --browser。Windows 本機使用 Werkzeug，雲端 Linux 使用 Gunicorn。模型已轉成 NumPy 權重，正式站不載入 TensorFlow。原始訓練程式與報告留在 cooking_ai_v3。
+獨立執行時在本資料夾建立 Python 3.12 虛擬環境，執行 python -m pip install -r requirements.txt ，再執行 python app.py --browser。Windows 本機使用 Werkzeug，雲端 Linux 使用 Gunicorn。模型已轉成 NumPy 權重，正式站不載入 TensorFlow。原始訓練程式與報告留在 cooking\_ai\_v3。
 
-## 期末展示操作
+## 展示操作
 
 1. 在「我的冰箱」輸入雞肉 200 g，期限選明天，另加入米飯和雞蛋。相同名稱會更新總量，留空表示有此食材但份量未知。已過期品不參與推薦。
 2. 進入食材推薦，查看氣炸鍋照燒雞飯，雞肉最低需要 225 g，故至少缺 25 g。點「補進購物清單」後核對其他缺料。補購依菜名去重，不會跨菜合計或猜測單位。
@@ -17,12 +17,13 @@
 
 ## 模型與金鑰
 
-本機預設 Ollama qwen3:4b，Render 預設 Groq openai/gpt-oss-20b。選「我的 Groq 金鑰」時，網頁直接向 api.groq.com 發送個人金鑰、待回答問題和相關食譜片段，金鑰只留在頁面記憶體，結果傳回本站做格式檢查。只在信任的本機或 HTTPS 網站輸入。清除按鈕、切換模式或重整可清除。沒有金鑰可用規則。Groq 的瀏覽器跨來源限制、帳戶餘額和模型供應可能影響使用。若個人模式失敗會改用規則，不轉用共用額度。共用金鑰只由伺服器讀取 GROQ_API_KEY，勿放入前端。不要在提問中輸入個資。共用額度超過上限仍可產生規則版創意料理，前提是網站伺服器仍可用。
+本機預設 Ollama qwen3:4b，Render 預設 Groq openai/gpt-oss-20b。選「我的 Groq 金鑰」時，網頁直接向 api.groq.com 發送個人金鑰、待回答問題和相關食譜片段，金鑰只留在頁面記憶體，結果傳回本站做格式檢查。只在信任的本機或 HTTPS 網站輸入。清除按鈕、切換模式或重整可清除。沒有金鑰可用規則。Groq 的瀏覽器跨來源限制、帳戶餘額和模型供應可能影響使用。若個人模式失敗會改用規則，不轉用共用額度。共用金鑰只由伺服器讀取 GROQ\_API\_KEY，勿放入前端。不要在提問中輸入個資。共用額度超過上限仍可產生規則版創意料理，前提是網站伺服器仍可用。
 
-模型選擇原文段落、菜名元素、主配料、切法和指定料理技法。程式控制加熱與份量，已審核標籤只代表專案人工審閱。過敏與素食辨識採保守關鍵字規則，仍有誤判、漏判及交叉接觸風險。風味源於樣品研究，不保證成品口味。資料為 HowToCook contributors 之繁體改編，詳 data/LICENSE 和食譜來源。SQLite recommended 檢視表唯讀，依 recipe_id 對照 recommended.json，後者提供校訂過的結構化用量與步驟。
+模型選擇原文段落、菜名元素、主配料、切法和指定料理技法。程式控制加熱與份量，已審核標籤只代表專案人工審閱。過敏與素食辨識採保守關鍵字規則，仍有誤判、漏判及交叉接觸風險。風味源於樣品研究，不保證成品口味。資料為 HowToCook contributors 之繁體改編，詳 data/LICENSE 和食譜來源。SQLite recommended 檢視表唯讀，依 recipe\_id 對照 recommended.json，後者提供校訂過的結構化用量與步驟。
 
 ## 測試與部署
 
-在此資料夾執行 python -W ignore test_lab.py。測試涵蓋 100 道資料、PWA 資源、缺量與偏好、規則備援、個人模式格式及限流。正式 Flask 端點單次測試，蒸水蛋問題 Qwen 4.31 秒、Groq 7.12 秒。三道創意料理分別 2.50 秒、4.98 秒。個人金鑰直接連線、手機實體安裝及 Render 尚未實測。
+在此資料夾執行 python -W ignore test\_lab.py。測試涵蓋 100 道資料、PWA 資源、缺量與偏好、規則備援、個人模式格式及限流。正式 Flask 端點單次測試，蒸水蛋問題 Qwen 4.31 秒、Groq 7.12 秒。三道創意料理分別 2.50 秒、4.98 秒。個人金鑰直接連線、手機實體安裝及 Render 尚未實測。
 
-將本資料夾內容作為獨立儲存庫根目錄，使用 render.yaml 建立 Blueprint。不要上傳整個期末專案或任何金鑰。共用金鑰在 Render 環境設定輸入。IP_HOURLY 預設每 IP 每小時 8 次，GLOBAL_HOURLY 全站 60 次，單一 worker 記憶體計數，重啟歸零。訪客共用 IP 會共用次數。上線前核實反向代理傳遞的 IP、額度、記憶體與 HTTPS，公開擴容前改用共享儲存限流。可省略共用金鑰並改用規則模式。未執行任何公開部署。
+將本資料夾內容作為獨立儲存庫根目錄，使用 render.yaml 建立 Blueprint。不要上傳整個專案或任何金鑰。共用金鑰在 Render 環境設定輸入。IP\_HOURLY 預設每 IP 每小時 8 次，GLOBAL\_HOURLY 全站 60 次，單一 worker 記憶體計數，重啟歸零。訪客共用 IP 會共用次數。上線前核實反向代理傳遞的 IP、額度、記憶體與 HTTPS，公開擴容前改用共享儲存限流。可省略共用金鑰並改用規則模式。未執行任何公開部署。
+
