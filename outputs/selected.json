@@ -1,0 +1,4 @@
+{
+  "softmax": "softmax_adam",
+  "sigmoid": "sigmoid_adam"
+}
